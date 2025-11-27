@@ -40,7 +40,9 @@
         /*
         Задание:
         Внесите правки в данный код.
-        Карточка пользователя, у которого менее 5 друзей (значение размера массива friends в объектах массива users), должна отображаться с красной рамкой толщиной в 2px.
+        Карточка пользователя, 
+        у которого менее 5 друзей (значение размера массива friends в объектах массива users), 
+        должна отображаться с красной рамкой толщиной в 5px.
         */
 
         let users = [
@@ -480,7 +482,8 @@
             }
         ];
 
-        function createUserCard(user) {
+        function createUserCard(user) 
+        {
             let div = document.createElement("div");
             div.classList.add("user-card");
             div.insertAdjacentHTML("beforeend", `<h2>${user.name.first} ${user.name.last}</h2>`);
@@ -489,7 +492,8 @@
             div.insertAdjacentHTML("beforeend", `<br />friends:`);
 
             let ul = document.createElement("ul");
-            for (const friend of user.friends) {
+            for (const friend of user.friends) 
+            {
                 ul.insertAdjacentHTML("beforeend", `<li>${friend.name}</li>`);
             }
 
@@ -497,9 +501,15 @@
             return div;
         }
 
-        users.forEach(user => {
+        users.forEach(user => 
+        {
             let card = createUserCard(user);
             document.body.append(card);
+            if (user.friends.length < 5) 
+            {
+                card.style.border = "5px solid red";
+            }
+
         });
     </script>
 </body>

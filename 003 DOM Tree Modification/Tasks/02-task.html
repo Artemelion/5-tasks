@@ -36,6 +36,25 @@
         { name: "Thursday", isWorkDay: true },
         { name: "Friday", isWorkDay: true },
         { name: "Saturday", isWorkDay: false }];
+
+        let data = document.querySelectorAll('div');
+        allData = Array.from(data);
+        let workDaysDiv = allData[0];
+        let weekendDiv = allData[1];
+
+        for (let i = 0; i < days.length; i++) 
+        {
+            let p = document.createElement('p');
+            p.textContent = days[i].name;
+            if (days[i].isWorkDay) 
+            {
+                workDaysDiv.append(p);
+            } 
+            else 
+            {
+                weekendDiv.append(p);
+            }
+        }
     </script>
 </body>
 

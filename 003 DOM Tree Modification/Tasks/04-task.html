@@ -61,6 +61,21 @@
             }
         ];
 
+        let table = document.createElement('table');
+        for(let i = 0; i < source.length; i++)
+        {
+            let tr = document.createElement('tr');
+
+            let tdMonth = document.createElement('td');
+            tdMonth.textContent = source[i].month;
+            tr.append(tdMonth);
+
+            let tdAmount = document.createElement('td');
+            tdAmount.textContent = source[i].amount;
+            tr.append(tdAmount);
+            table.append(tr);
+        }
+        document.body.append(table);
     </script>
 </body>
 

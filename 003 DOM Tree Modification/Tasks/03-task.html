@@ -62,6 +62,19 @@
         (В прошлом уроке были рассмотрены примеры, показывающие как получить доступ к родительским элементам, так как 
         удалять нужно не ячейку td, в которой находится значение, а строку tr, в которой расположена эта ячейка).
         */
+
+        let table = document.getElementById('statsTable');
+        let rows = table.rows;
+
+        for(let i = rows.length - 1; i >= 0; i--) 
+        {
+            let cellValue = parseInt(rows[i].cells[1].textContent);
+            if (cellValue < 100) 
+            {
+                table.deleteRow(i);
+            }
+        }
+        
     </script>
 </body>
 
